@@ -149,13 +149,11 @@ const RecentWork = () => {
     const renderCard = (work: Work, key: string) => (
         <div
             key={key}
-            className={`group/card w-[320px] sm:w-[380px] shrink-0 mx-3 bg-surface border border-white/10 rounded-2xl overflow-hidden hover:border-primary/60 transition-colors duration-300 text-left ${work.videoId ? "" : "cursor-pointer"}`}
-            onClick={(e) => {
-                if (work.videoId || dragRef.current?.moved) return;
-                if ((e.target as HTMLElement).closest("a")) return;
-                window.open(work.link, "_blank", "noopener,noreferrer");
-            }}
+            className={`relative group/card w-[320px] sm:w-[380px] shrink-0 mx-3 bg-surface border border-white/10 rounded-2xl overflow-hidden hover:border-primary/60 transition-colors duration-300 text-left ${work.videoId ? "" : "cursor-pointer"}`}
         >
+            {!work.videoId && (
+                <a href={work.link} target="_blank" rel="noopener noreferrer" aria-label={work.title} className="absolute inset-0 z-10" />
+            )}
             {work.videoId ? (
                 <div className="relative aspect-[16/10] overflow-hidden bg-black">
                     {playing === key ? (
@@ -253,7 +251,7 @@ const RecentWork = () => {
                         const d = dragRef.current;
                         if (!d) return;
                         const dx = e.clientX - d.startX;
-                        if (!d.moved && Math.abs(dx) > 6) { d.moved = true; e.currentTarget.setPointerCapture(e.pointerId); }
+                        if (!d.moved && Math.abs(dx) > 14) { d.moved = true; e.currentTarget.setPointerCapture(e.pointerId); }
                         if (d.moved) {
                             offsetRef.current = d.startOffset + dx;
                             const now = performance.now();
