@@ -5,11 +5,14 @@ import {
     Layers, Layout, Code, MonitorPlay,
     Facebook, Instagram, Youtube, TrendingUp,
     MessageSquare, Briefcase, PenTool, Rocket,
-    LayoutTemplate, Users, User
+    LayoutTemplate, Users, User, Clapperboard, Video, Sparkles
 } from 'lucide-react';
 
 const Services = () => {
     const myServices = [
+        { title: "AI Product Image-to-Video", icon: <Clapperboard className="w-6 h-6 text-red-400" /> },
+        { title: "AI UGC Video Ads", icon: <Video className="w-6 h-6 text-cyan-400" /> },
+        { title: "AI Fashion Model Video", icon: <Sparkles className="w-6 h-6 text-fuchsia-400" /> },
         { title: "UX Research", icon: <Search className="w-6 h-6 text-primary" /> },
         { title: "High-fidelity designs", icon: <Palette className="w-6 h-6 text-secondary" /> },
         { title: "Graphic Assets", icon: <LayoutTemplate className="w-6 h-6 text-accent" /> },
@@ -20,6 +23,7 @@ const Services = () => {
     ];
 
     const teamServices = [
+        { title: "AI Product Video Ads", desc: "Product photo to scroll-stopping video ad" },
         { title: "Video Promotion Ad", desc: "Best for social media", icon: <MonitorPlay className="w-8 h-8 text-red-500" /> },
         { title: "Facebook Page Setup", desc: "Professional page structure", icon: <Facebook className="w-8 h-8 text-blue-500" /> },
         { title: "Facebook Page Automation", desc: "Automated setup & replies", icon: <MessageSquare className="w-8 h-8 text-blue-400" /> },
@@ -50,7 +54,7 @@ const Services = () => {
                     </div>
                     <h2 className="text-3xl md:text-5xl font-bold mb-6">My Services</h2>
                     <p className="text-xl text-primary font-semibold mb-2">
-                        Website UI/UX • Web App UI/UX • Mobile App UI/UX
+                        AI Product Video • AI UGC Ads • Website & App UI/UX
                     </p>
                     <p className="text-gray-400 max-w-2xl mx-auto">
                         Dedicated, pixel-perfect design solutions carefully crafted by me.
