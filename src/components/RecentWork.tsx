@@ -149,7 +149,12 @@ const RecentWork = () => {
     const renderCard = (work: Work, key: string) => (
         <div
             key={key}
-            className="group/card w-[320px] sm:w-[380px] shrink-0 mx-3 bg-surface border border-white/10 rounded-2xl overflow-hidden hover:border-primary/60 transition-colors duration-300 text-left"
+            className={`group/card w-[320px] sm:w-[380px] shrink-0 mx-3 bg-surface border border-white/10 rounded-2xl overflow-hidden hover:border-primary/60 transition-colors duration-300 text-left ${work.videoId ? "" : "cursor-pointer"}`}
+            onClick={(e) => {
+                if (work.videoId || dragRef.current?.moved) return;
+                if ((e.target as HTMLElement).closest("a")) return;
+                window.open(work.link, "_blank", "noopener,noreferrer");
+            }}
         >
             {work.videoId ? (
                 <div className="relative aspect-[16/10] overflow-hidden bg-black">
@@ -243,12 +248,12 @@ const RecentWork = () => {
                     className="relative overflow-hidden cursor-grab active:cursor-grabbing touch-pan-y select-none [mask-image:_linear-gradient(to_right,transparent_0,_black_96px,_black_calc(100%-96px),transparent_100%)]"
                     onMouseEnter={() => { hoverRef.current = true; }}
                     onMouseLeave={() => { hoverRef.current = false; dragRef.current = null; }}
-                    onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); dragRef.current = { startX: e.clientX, startOffset: offsetRef.current, moved: false, samples: [{ x: e.clientX, t: performance.now() }] }; targetRef.current = null; velRef.current = 0; }}
+                    onPointerDown={(e) => { dragRef.current = { startX: e.clientX, startOffset: offsetRef.current, moved: false, samples: [{ x: e.clientX, t: performance.now() }] }; targetRef.current = null; velRef.current = 0; }}
                     onPointerMove={(e) => {
                         const d = dragRef.current;
                         if (!d) return;
                         const dx = e.clientX - d.startX;
-                        if (Math.abs(dx) > 6) d.moved = true;
+                        if (!d.moved && Math.abs(dx) > 6) { d.moved = true; e.currentTarget.setPointerCapture(e.pointerId); }
                         if (d.moved) {
                             offsetRef.current = d.startOffset + dx;
                             const now = performance.now();
