@@ -23,7 +23,7 @@ const Services = () => {
     ];
 
     const teamServices = [
-        { title: "AI Product Video Ads", desc: "Product photo to scroll-stopping video ad" },
+        { title: "AI Product Video Ads", desc: "Product photo to scroll-stopping video ad", icon: <Clapperboard className="w-8 h-8 text-red-400" /> },
         { title: "Video Promotion Ad", desc: "Best for social media", icon: <MonitorPlay className="w-8 h-8 text-red-500" /> },
         { title: "Facebook Page Setup", desc: "Professional page structure", icon: <Facebook className="w-8 h-8 text-blue-500" /> },
         { title: "Facebook Page Automation", desc: "Automated setup & replies", icon: <MessageSquare className="w-8 h-8 text-blue-400" /> },
