@@ -18,6 +18,22 @@ const RecentWork = () => {
 
     const works: Work[] = [
         {
+            tag: "UI Design",
+            title: "Vintage Camera Landing Page Design",
+            desc: "Innovative interface concept — a vintage camera landing page UI, walked through on video.",
+            link: "https://youtu.be/fyx-1jcJRBo",
+            cta: "Watch on YouTube",
+            videoId: "fyx-1jcJRBo"
+        },
+        {
+            tag: "AI UGC Ad",
+            title: "Skincare AI UGC Video",
+            desc: "Talking-model UGC ad made from product photos — ready for Facebook and YouTube ads.",
+            link: "https://youtube.com/shorts/NLbV4xiESco",
+            cta: "Watch on YouTube",
+            videoId: "NLbV4xiESco"
+        },
+        {
             tag: "Product Video",
             title: "Fashion Product Image-to-Video",
             desc: "A still product photo turned into a scroll-stopping fashion reel for social media ads.",
@@ -83,11 +99,17 @@ const RecentWork = () => {
                             className="relative block w-full h-full cursor-pointer"
                             aria-label={`Play ${work.title}`}
                         >
+                            <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-blue-950 to-purple-950 px-6 text-center">
+                                <span className="text-xl font-extrabold">{work.title}</span>
+                                <span className="text-sm text-gray-400">{work.tag}</span>
+                            </span>
                             <img
                                 src={`https://i.ytimg.com/vi/${work.videoId}/hqdefault.jpg`}
                                 alt={work.title}
-                                className="w-full h-full object-cover"
+                                className="relative w-full h-full object-cover"
                                 loading="lazy"
+                                onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                                onLoad={(e) => { if (e.currentTarget.naturalWidth <= 120) e.currentTarget.style.display = 'none'; }}
                             />
                             <span className="absolute inset-0 flex items-center justify-center bg-black/25 group-hover/card:bg-black/10 transition-colors">
                                 <span className="w-14 h-14 rounded-full flex items-center justify-center bg-gradient-to-br from-primary to-secondary text-white">
