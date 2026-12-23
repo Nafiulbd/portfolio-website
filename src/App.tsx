@@ -9,6 +9,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import BackgroundGlow from './components/BackgroundGlow';
 import FAQ from './components/FAQ';
+import RecentWork from './components/RecentWork';
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
           <Services />
           <About />
           <Testimonials />
+          <RecentWork />
           <FAQ />
           <Contact />
         </main>
